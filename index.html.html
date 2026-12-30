@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#EC4899" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="دكتورة زينب 🩺" />
+  <title>خطة دكتورة زينب للطب | جدول الـ 30 يوم المكثف</title>
+
+  <!-- Inline Pink Heart/Medical SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23EC4899'/%3E%3Cpath d='M32 50s-16-9.5-16-21a9.5 9.5 0 0 1 16-7 9.5 9.5 0 0 1 16 7c0 11.5-16 21-16 21z' fill='%23FFF5F8'/%3E%3Cpath d='M32 24v12M26 30h12' stroke='%23EC4899' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF5F8',
+              100: '#FFE4EE',
+              200: '#FECDD3',
+            },
+            plum: {
+              950: '#1A0F16',
+              900: '#24141F',
+              850: '#2D1927',
+              800: '#3B2133',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FFF5F8;
+      color: #3B1829;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html:not(.dark) body {
+      background-image:
+        radial-gradient(at 10% 5%, rgba(244, 114, 182, 0.14) 0px, transparent 45%),
+        radial-gradient(at 90% 10%, rgba(251, 191, 36, 0.1) 0px, transparent 45%),
+        radial-gradient(at 50% 95%, rgba(236, 72, 153, 0.1) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    html.dark body {
+      background-color: #1A0F16;
+      color: #FCE7F3;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(236, 72, 153, 0.14) 0px, transparent 45%),
+        radial-gradient(at 85% 20%, rgba(168, 85, 247, 0.1) 0px, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Pearl Glassmorphic Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(236, 72, 153, 0.15);
+      box-shadow: 0 8px 30px -10px rgba(219, 39, 119, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    html.dark .glass-card {
+      background: rgba(36, 20, 31, 0.84);
+      border: 1px solid rgba(244, 114, 182, 0.18);
+      box-shadow: 0 10px 32px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .font-amiri { font-family: 'Amiri', serif; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.3); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Progress Ring */
+    .ring-circle {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Custom Checkbox */
+    .task-chk:checked + .chk-box {
+      background: linear-gradient(135deg, #10B981, #059669);
+      border-color: #10B981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+    }
+    .task-chk:checked + .chk-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10 selection:bg-pink-300/40">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FFF5F8]/88 dark:bg-[#1A0F16]/88 backdrop-blur-xl border-b border-pink-200/70 dark:border-pink-900/40">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Greeting & Motto -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-500 flex items-center justify-center text-white text-xl shadow-lg shadow-pink-500/25 shrink-0">
+            🩺
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-black text-rose-950 dark:text-pink-50 truncate">
+              أهلاً يا دكتورة زينب 🩺🩷
+            </h1>
+            <p class="text-xs font-bold text-pink-600 dark:text-pink-300 truncate">
+              «اللي فات حاجة، واللي جاي حاجة تانية خالص ♥»
+            </p>
+          </div>
+        </div>
+
+        <!-- Dark Rose Mode Toggle -->
+        <button onclick="toggleTheme()" aria-label="الوضع الليلي الوردي" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pink-100/80 dark:bg-plum-850 text-pink-700 dark:text-pink-200 border border-pink-200 dark:border-pink-800/50 hover:bg-pink-200/70 dark:hover:bg-plum-800 transition text-xs font-bold shrink-0">
+          <span class="hidden dark:inline">☀️ نهاري</span>
+          <span class="inline dark:hidden">🌙 ليلي وردي</span>
+        </button>
+      </div>
+
+      <!-- Desktop Top Pill Navigation -->
+      <nav class="hidden md:flex items-center gap-2 mt-3" aria-label="التنقل الرئيسي">
+        <button onclick="switchTab('schedule')" data-tab="schedule" class="top-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+          <span>📅</span> الجدول الأسبوعي والـ 30 يوم
+        </button>
+        <button onclick="switchTab('routine')" data-tab="routine" class="top-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+          <span>🕌</span> روتيني وعباداتي
+        </button>
+        <button onclick="switchTab('guide')" data-tab="guide" class="top-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+          <span>💡</span> طريقة المذاكرة وعلاج النسيان
+        </button>
+        <button onclick="switchTab('timer')" data-tab="timer" class="top-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+          <span>⏱️</span> مؤقت التركيز وخريطة الإنجاز
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- ==================== HERO STATS BENTO BAR ==================== -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+      <!-- Overall Progress Ring -->
+      <div class="md:col-span-5 glass-card rounded-3xl p-4 flex items-center gap-4">
+        <div class="relative w-20 h-20 shrink-0">
+          <svg class="w-20 h-20" viewBox="0 0 100 100">
+            <circle class="text-pink-100 dark:text-plum-800" stroke-width="9" stroke="currentColor" fill="transparent" r="42" cx="50" cy="50" />
+            <circle id="overallRing" class="ring-circle text-pink-500" stroke-width="9" stroke-linecap="round" stroke="currentColor" fill="transparent" r="42" cx="50" cy="50" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="overallPctText" class="text-base font-black text-rose-950 dark:text-white tabular-nums">0%</span>
+            <span class="text-[9px] font-bold text-pink-600 dark:text-pink-300">الطب يناديكِ</span>
+          </div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-extrabold text-pink-600 dark:text-pink-300">إنجاز خطة الـ 30 يوم ✨</div>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-pink-50/90 dark:bg-plum-900/90 p-2 text-center border border-pink-100 dark:border-pink-900/40">
+              <div id="statTasksCount" class="text-xs font-black text-rose-950 dark:text-white tabular-nums">0/0</div>
+              <div class="text-[10px] font-bold text-pink-600 dark:text-pink-300">مهمة منجزة</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 p-2 text-center border border-emerald-200/70 dark:border-emerald-900/40">
+              <div class="text-xs font-black text-emerald-700 dark:text-emerald-300">5+ ساعات</div>
+              <div class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">هدف اليوم الصافي</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rotating Inspiring Medical & Faith Affirmation -->
+      <div class="md:col-span-7 glass-card rounded-3xl p-4 flex flex-col justify-between bg-gradient-to-l from-pink-50/70 via-white/80 to-amber-50/50 dark:from-plum-900/90 dark:via-plum-900/80 dark:to-plum-850/80">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-700 dark:text-pink-300 text-[11px] font-extrabold">
+            ✨ رسالة اليوم للدكتورة زينب
+          </span>
+          <button onclick="nextAffirmation()" class="text-[11px] font-bold text-pink-600 dark:text-pink-300 hover:underline">
+            تغيير الرسالة 🔄
+          </button>
+        </div>
+        <p id="affirmationText" class="font-amiri text-base sm:text-lg font-bold text-rose-950 dark:text-pink-100 leading-relaxed">
+          «وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا» — كل صفحة تذاكرينها بإخلاص هي خطوة حقيقية نحو البالطو الأبيض يا دكتورة زينب 🩺🩷
+        </p>
+        <div class="mt-2 flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-pink-300/70">
+          <span>3 ثانوي علمي علوم</span> • <span>حلم كلية الطب</span> • <span>الالتزام والاستمرارية ♥</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 1: WEEKLY & 30-DAY SCHEDULE
+    ======================================================================= -->
+    <section id="tab-schedule" class="tab-panel fade-in space-y-4">
+      <!-- Week Selector Pills -->
+      <div class="glass-card rounded-3xl p-4 space-y-3.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="selectWeek(1)" data-week="1" class="week-pill text-right p-3 rounded-2xl border transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold opacity-80">الأسبوع 1 (1–7)</span>
+              <span id="wPct1" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0%</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black mt-0.5">إنعاش الذاكرة والانطلاقة</div>
+          </button>
+          <button onclick="selectWeek(2)" data-week="2" class="week-pill text-right p-3 rounded-2xl border transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold opacity-80">الأسبوع 2 (8–14)</span>
+              <span id="wPct2" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0%</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black mt-0.5">كسر حاجز الحل</div>
+          </button>
+          <button onclick="selectWeek(3)" data-week="3" class="week-pill text-right p-3 rounded-2xl border transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold opacity-80">الأسبوع 3 (15–21)</span>
+              <span id="wPct3" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0%</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black mt-0.5">تقفيل المتراكم والتسريع</div>
+          </button>
+          <button onclick="selectWeek(4)" data-week="4" class="week-pill text-right p-3 rounded-2xl border transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold opacity-80">الأسبوع 4 (22–30)</span>
+              <span id="wPct4" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0%</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black mt-0.5">التثبيت والحصاد الشامل</div>
+          </button>
+        </div>
+
+        <!-- Week Targets Summary Banner -->
+        <div id="weekSummaryBanner" class="rounded-2xl p-3 bg-pink-50/90 dark:bg-plum-900/80 border border-pink-200/70 dark:border-pink-800/40 text-xs leading-relaxed text-rose-900 dark:text-pink-100">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Subject Filter Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">الكل</button>
+          <button onclick="setFilter('chemistry')" data-filter="chemistry" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🧪 كيمياء</button>
+          <button onclick="setFilter('biology')" data-filter="biology" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🧬 أحياء</button>
+          <button onclick="setFilter('physics')" data-filter="physics" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">⚡ فيزياء</button>
+          <button onclick="setFilter('arabic')" data-filter="arabic" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">📖 عربي</button>
+          <button onclick="setFilter('english')" data-filter="english" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🇬🇧 إنجليزي</button>
+          <button onclick="setFilter('quran')" data-filter="quran" class="filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition">🕌 قرآن</button>
+        </div>
+      </div>
+
+      <!-- Days List for Active Week -->
+      <div id="weekDaysList" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: BIOLOGICAL ROUTINE, PRAYERS & ZEINAB'S COVENANT
+    ======================================================================= -->
+    <section id="tab-routine" class="tab-panel hidden fade-in space-y-5">
+      <!-- Daily Prayers & Quran Tracker -->
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-rose-950 dark:text-pink-50 flex items-center gap-2">
+              <span>🕌</span> متتبع الصلوات والقرآن اليومي
+            </h2>
+            <p class="text-xs text-pink-700/80 dark:text-pink-300/80">تُحفظ تلقائياً لتاريخ اليوم — البركة في الوقت تبدأ من هنا 🩷</p>
+          </div>
+          <span id="prayerScoreBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-black border border-emerald-500/30">
+            0 / 8 مكتمل
+          </span>
+        </div>
+        <div id="prayerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Biological Daily Timeline (3 Real Week Templates) -->
+      <div class="glass-card rounded-3xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-rose-950 dark:text-pink-50 flex items-center gap-2">
+            <span>⏰</span> الجدول الزمني اليومي المرن (حسب مواعيدك الحقيقية)
+          </h2>
+          <p class="text-xs text-pink-700/80 dark:text-pink-300/80 mt-0.5">مبني على ذروة الذاكرة بعد الفجر، الإيقاعات فوق اليومية (90 دقيقة)، وقيلولة NSDR.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button onclick="selectRoutineType('satTue')" data-rtype="satTue" class="rtype-btn p-3 rounded-2xl border text-right transition">
+            <div class="text-xs font-black">السبت والثلاثاء</div>
+            <div class="text-[11px] opacity-80">إنجليزي 11:30–1:30 + الشيخ الطيب</div>
+          </button>
+          <button onclick="selectRoutineType('sunWedFri')" data-rtype="sunWedFri" class="rtype-btn p-3 rounded-2xl border text-right transition">
+            <div class="text-xs font-black">الأحد والأربعاء والجمعة</div>
+            <div class="text-[11px] opacity-80">قرآن بعد صلاة العصر مباشرة</div>
+          </button>
+          <button onclick="selectRoutineType('monThu')" data-rtype="monThu" class="rtype-btn p-3 rounded-2xl border text-right transition">
+            <div class="text-xs font-black">الإثنين والخميس 🌟</div>
+            <div class="text-[11px] opacity-80">الأيام الذهبية (3 محاضرات + حل)</div>
+          </button>
+        </div>
+
+        <div id="routineBlocksContainer" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Zeinab's Covenant + Important Medical Sleep Advice -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Covenant Card -->
+        <div class="glass-card rounded-3xl p-5 bg-gradient-to-br from-pink-50/90 to-rose-50/80 dark:from-plum-900 dark:to-plum-850 border-pink-300/50 dark:border-pink-800/50">
+          <h3 class="text-base font-black text-pink-700 dark:text-pink-300 mb-3 flex items-center gap-2">
+            <span>🩷</span> عهد دكتورة زينب (من كراستك ♥)
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm font-bold text-rose-950 dark:text-pink-100">
+            <li class="flex items-center gap-2"><span class="text-pink-500">♥</span> بإذن الله 3 محاضرات يومياً (في الأيام المفتوحة).</li>
+            <li class="flex items-center gap-2"><span class="text-pink-500">♥</span> على الأقل 5 ساعات صافي مذاكرة يومياً.</li>
+            <li class="flex items-center gap-2"><span class="text-pink-500">♥</span> الالتزام والاستمرارية وعدم المماطلة.</li>
+            <li class="flex items-center gap-2"><span class="text-pink-500">♥</span> مضيعش وقتي في حاجات تافهة وأبعد عن المشتتات.</li>
+            <li class="flex items-center gap-2"><span class="text-pink-500">♥</span> أبعد عن فيديوهات اليوتيوب المشتتة.</li>
+            <li class="flex items-center gap-2"><span class="text-pink-500">♥</span> أظبط نومي وأصحى بدري ومنامش غير لما أخلص التاسك.</li>
+          </ul>
+        </div>
+
+        <!-- Medical Sleep Advice Card -->
+        <div class="glass-card rounded-3xl p-5 border-2 border-amber-400/50 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-black mb-2.5">
+            🩺 نصيحة طبية مهمة لدكتورة المستقبل (عن النوم)
+          </div>
+          <p class="text-xs sm:text-sm text-rose-950 dark:text-pink-100 leading-relaxed font-medium">
+            في كراستك كتبتي: <strong>«النوم 5 أو 6 ساعات لا يزيد على كدا»</strong> — لكن كدكتورة مستقبل لازم تعرفي إن منطقة <strong>الحُصين (Hippocampus)</strong> في المخ هي المسؤولة عن نقل معادلات الكيمياء، معلومات الأحياء، وحفظ القرآن من الذاكرة المؤقتة إلى الذاكرة طويلة المدى، وده بيحصل فقط أثناء <strong>النوم العميق ونوم حركة العين السريعة (REM)</strong> في الساعات الأخيرة من النوم!
+          </p>
+          <p class="text-xs sm:text-sm text-rose-950 dark:text-pink-100 leading-relaxed font-bold mt-2.5">
+            💡 النوم 5 ساعات فقط هو السبب الطبي الأول للإحساس بـ «إني ناسية كل اللي ذاكرته»! نامي <strong>6.5 إلى 7 ساعات</strong> بانتظام + قيلولة 20 دقيقة ظهراً، وهتلاحظي فرقاً مذهلاً في الحفظ والاستيعاب.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: SCIENTIFIC STUDY & ANTI-FORGETTING GUIDE
+    ======================================================================= -->
+    <section id="tab-guide" class="tab-panel hidden fade-in space-y-4">
+      <div class="rounded-3xl p-5 bg-gradient-to-l from-pink-600 via-rose-500 to-fuchsia-600 text-white shadow-lg shadow-pink-500/20">
+        <h2 class="text-lg sm:text-xl font-black">💡 منهجية المذاكرة وعلاج النسيان (قاعدة 30% شرح / 70% حل)</h2>
+        <p class="text-xs sm:text-sm text-pink-100 mt-1.5 leading-relaxed">
+          السر مش في إنك تعيدي سماع الشرح من الأول بالساعات، السر في إنك تجبري مخك <strong>يسترجع المعلومة ويحل بيدك</strong>. كل مادة تحت ليها روشتة عملية متفصلة على وضعك الحالي.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Chemistry -->
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-emerald-500">
+          <h3 class="font-black text-rose-950 dark:text-white text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>🧪</span> الكيمياء: كسر حاجز الـ 30 سؤال وعلاج النسيان
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-pink-100/90 leading-relaxed">
+            <li>• <strong>طريقة الورقة البيضاء:</strong> اقرئي ملخص الدرس في 15 دقيقة، اقفلي الكتاب، واكتبي المعادلات والألوان من ذاكرتك، ثم صححي بالأحمر.</li>
+            <li>• <strong>تحدي الـ 20 سؤال يومياً:</strong> بالتوازي مع الباب الرابع مع الأستاذ، خصصي 20 سؤال يومياً على الباب الأول والثالث عشان تكسري حاجز الـ 30 سؤال وتوصلي لـ 150+ سؤال لكل باب.</li>
+            <li>• <strong>خرائط المعادلات:</strong> ارسمي مخطط واحد لتفاعلات الحديد ومخطط للباب الرابع وعلّقيهم قدام مكتبك.</li>
+          </ul>
+        </div>
+
+        <!-- Biology -->
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-pink-500">
+          <h3 class="font-black text-rose-950 dark:text-white text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>🧬</span> الأحياء: استراتيجية «معسكر الأحياء» الذكية
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-pink-100/90 leading-relaxed">
+            <li>• <strong>قاعدة التوقف كل 20 دقيقة:</strong> متسمعيش فيديو المعسكر كأنه فيلم! وقّفي الفيديو كل 20 دقيقة، لخّصي الجزئية في 3 سطور أو رسمة، وحلّي عليها فوراً.</li>
+            <li>• <strong>الرسومات والعلاقات البيانية:</strong> الأحياء في تالتة ثانوي بتعتمد على الفهم والاستنتاج؛ درّبي عينك على الرسومات (العضلة، الهرمونات، الزهرة، المناعة).</li>
+          </ul>
+        </div>
+
+        <!-- Physics -->
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-sky-500">
+          <h3 class="font-black text-rose-950 dark:text-white text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>⚡</span> الفيزياء: الفهم والتطبيق المتدرج
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-pink-100/90 leading-relaxed">
+            <li>• <strong>تقسيم المسائل لأفكار:</strong> افهمي الفكرة الأساسية الأول، ارسمي الدائرة أو اتجاه المجال، وحلّي 10 مسائل سهلة قبل ما تدخلي على المستويات العليا.</li>
+            <li>• <strong>كراسة القوانين والتريكات:</strong> أي مسألة وقفت معاكي اكتبي فكرتها بس في سطرين وراجعيها يوم الجمعة.</li>
+          </ul>
+        </div>
+
+        <!-- Arabic -->
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-amber-500">
+          <h3 class="font-black text-rose-950 dark:text-white text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>📖</span> العربي: مهمة محمد صلاح (4 × 1)
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-pink-100/90 leading-relaxed">
+            <li>• <strong>تقسيم المحاضرة الطويلة:</strong> لو المحاضرة طويلة، اقسميها على جلستين (نصف في يوم ونصف في اليوم التالي) عشان تركيزك ميقعش.</li>
+            <li>• <strong>15 دقيقة متحرر يومياً:</strong> قطعة قراءة أو نص متحرر واحد يومياً مع 3 أسئلة بلاغة هيخلّوا العربي مضمون في جيبك.</li>
+          </ul>
+        </div>
+
+        <!-- English -->
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-rose-500">
+          <h3 class="font-black text-rose-950 dark:text-white text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>🇬🇧</span> الإنجليزي: تقفيل المتراكم مع الدرس
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-pink-100/90 leading-relaxed">
+            <li>• <strong>التوازي الذكي:</strong> امشي مع درس السبت والثلاثاء في Unit 5 و 6، وفي الأيام المفتوحة قفّلي Units 2 و 3 و 4.</li>
+            <li>• <strong>قاعدة 20 كلمة يومياً:</strong> احفظي 20 كلمة جديدة مع المتلازمات (Collocations) وراجعيهم قبل النوم بـ 10 دقائق.</li>
+          </ul>
+        </div>
+
+        <!-- Anti-YouTube & Procrastination -->
+        <div class="glass-card rounded-3xl p-5 border-t-4 border-t-fuchsia-500">
+          <h3 class="font-black text-rose-950 dark:text-white text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>🛡️</span> كبسولة التخلص من اليوتيوب والمماطلة
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-pink-100/90 leading-relaxed">
+            <li>• <strong>قاعدة الـ 5 دقائق:</strong> لما تكسلي تبدئي، قولي لنفسك «هذاكر 5 دقائق بس»؛ أصعب خطوة هي البداية، وبعدها مخك هيكمل لوحده.</li>
+            <li>• <strong>فخ اليوتيوب:</strong> افتحي المحاضرة من لينك المنصة مباشرة أو وضعية ملء الشاشة (Full Screen)، واعملي إخفاء للاقتراحات عشان متتسحبيش لفيديوهات تانية.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: FOCUS TIMER & 30-DAY HEATMAP + BACKUP
+    ======================================================================= -->
+    <section id="tab-timer" class="tab-panel hidden fade-in space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Pink Circular Countdown Timer -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-between">
+          <div class="w-full">
+            <h2 class="text-base font-black text-rose-950 dark:text-white mb-1">⏱️ مؤقت التركيز للدكتورة زينب</h2>
+            <p class="text-xs text-pink-600 dark:text-pink-300 font-bold mb-4">
+              جلسات اليوم المنجزة: <span id="timerSessionsBadge" class="text-emerald-600 dark:text-emerald-400">0</span> جلسة ✨
+            </p>
+
+            <!-- 5 Presets -->
+            <div class="grid grid-cols-5 gap-1.5 mb-5">
+              <button onclick="setTimerPreset(50, '50 د حل مسائل')" data-mins="50" class="t-preset p-2 rounded-xl border text-center transition">
+                <div class="text-xs font-black">50د</div>
+                <div class="text-[9px] opacity-80">حل</div>
+              </button>
+              <button onclick="setTimerPreset(90, '90 د محاضرة')" data-mins="90" class="t-preset p-2 rounded-xl border text-center transition">
+                <div class="text-xs font-black">90د</div>
+                <div class="text-[9px] opacity-80">محاضرة</div>
+              </button>
+              <button onclick="setTimerPreset(25, '25 د بومودورو')" data-mins="25" class="t-preset p-2 rounded-xl border text-center transition">
+                <div class="text-xs font-black">25د</div>
+                <div class="text-[9px] opacity-80">سبرينت</div>
+              </button>
+              <button onclick="setTimerPreset(20, '20 د قيلولة NSDR')" data-mins="20" class="t-preset p-2 rounded-xl border text-center transition">
+                <div class="text-xs font-black">20د</div>
+                <div class="text-[9px] opacity-80">قيلولة</div>
+              </button>
+              <button onclick="setTimerPreset(10, '10 د راحة')" data-mins="10" class="t-preset p-2 rounded-xl border text-center transition">
+                <div class="text-xs font-black">10د</div>
+                <div class="text-[9px] opacity-80">راحة</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Circular Timer Visual -->
+          <div class="relative w-48 h-48 my-2">
+            <svg class="w-48 h-48" viewBox="0 0 120 120">
+              <circle class="text-pink-100 dark:text-plum-800" stroke-width="8" stroke="currentColor" fill="transparent" r="52" cx="60" cy="60" />
+              <circle id="timerRing" class="ring-circle text-pink-500" stroke-width="8" stroke-linecap="round" stroke="currentColor" fill="transparent" r="52" cx="60" cy="60" stroke-dasharray="326.73" stroke-dashoffset="0" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div id="timerDisplay" class="text-4xl font-black text-rose-950 dark:text-white tabular-nums">50:00</div>
+              <div id="timerLabel" class="text-[11px] font-bold text-pink-600 dark:text-pink-300 mt-1">50 د حل مسائل</div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center gap-2.5 w-full mt-5">
+            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 py-3 rounded-2xl bg-gradient-to-l from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-sm shadow-lg shadow-pink-500/25 transition">
+              ▶️ ابدأ الجلسة
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-3 rounded-2xl bg-pink-100 dark:bg-plum-800 text-pink-700 dark:text-pink-200 font-bold text-sm transition">
+              🔄 إعادة
+            </button>
+          </div>
+        </div>
+
+        <!-- 30-Day Heatmap & Subject Progress -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Heatmap -->
+          <div class="glass-card rounded-3xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-black text-rose-950 dark:text-white">🗺️ خريطة الإنجاز لـ 30 يوم</h3>
+                <p class="text-xs text-pink-600 dark:text-pink-300">اضغطي على أي يوم للانتقال إليه مباشرة في الجدول.</p>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] font-bold">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-pink-100 dark:bg-plum-800 inline-block"></span> لم يبدأ</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-pink-400 inline-block"></span> قيد الإنجاز</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> 100%</span>
+              </div>
+            </div>
+            <div id="heatmapGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Subject Progress Bars -->
+          <div class="glass-card rounded-3xl p-5">
+            <h3 class="text-sm font-black text-rose-950 dark:text-white mb-3">📊 تقدمك في كل مادة</h3>
+            <div id="subjectBarsContainer" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup & Reset Card -->
+      <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-black text-rose-950 dark:text-white">💾 حفظ ونسخ بياناتك الاحتياطية</h3>
+          <p class="text-xs text-slate-500 dark:text-pink-300/70 mt-0.5">يتم حفظ كل علاماتك ومهامك المضافة تلقائياً على جهازك.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportBackup()" class="px-3.5 py-2 rounded-xl bg-pink-100 dark:bg-plum-800 text-pink-700 dark:text-pink-200 text-xs font-bold hover:bg-pink-200 transition">
+            ⬇️ تصدير نسخة (JSON)
+          </button>
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-200 transition">
+            ⬆️ استيراد نسخة
+            <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+          </label>
+          <button onclick="openResetModal()" class="px-3.5 py-2 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-200 transition">
+            🗑️ تصفير التقدم
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE STICKY BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/92 dark:bg-[#24141F]/92 backdrop-blur-xl border-t border-pink-200/80 dark:border-pink-900/50 px-2 py-2 flex items-center justify-around">
+    <button onclick="switchTab('schedule')" data-tab="schedule" class="bot-tab-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-bold transition">
+      <span class="text-lg">📅</span><span>الجدول</span>
+    </button>
+    <button onclick="switchTab('routine')" data-tab="routine" class="bot-tab-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-bold transition">
+      <span class="text-lg">🕌</span><span>روتيني</span>
+    </button>
+    <button onclick="switchTab('guide')" data-tab="guide" class="bot-tab-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-bold transition">
+      <span class="text-lg">💡</span><span>المذاكرة</span>
+    </button>
+    <button onclick="switchTab('timer')" data-tab="timer" class="bot-tab-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-bold transition">
+      <span class="text-lg">⏱️</span><span>المؤقت</span>
+    </button>
+  </nav>
+
+  <!-- ==================== ADD CUSTOM TASK MODAL ==================== -->
+  <div id="addTaskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-5 shadow-2xl fade-in">
+      <h3 class="text-base font-black text-rose-950 dark:text-white mb-3">➕ إضافة مهمة خاصة لليوم <span id="addTaskDayLabel"></span></h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-pink-700 dark:text-pink-300 mb-1">المادة</label>
+          <select id="customTaskSubj" class="w-full px-3 py-2 rounded-xl text-sm font-bold bg-pink-50 dark:bg-plum-900 border border-pink-200 dark:border-pink-800/60 text-rose-950 dark:text-white focus:outline-none">
+            <option value="chemistry">🧪 كيمياء</option>
+            <option value="biology">🧬 أحياء</option>
+            <option value="physics">⚡ فيزياء</option>
+            <option value="arabic">📖 عربي</option>
+            <option value="english">🇬🇧 إنجليزي</option>
+            <option value="quran">🕌 قرآن</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-pink-700 dark:text-pink-300 mb-1">عنوان المهمة / الواجب</label>
+          <input id="customTaskTitle" type="text" placeholder="مثال: حل واجب الباب الرابع كيمياء" class="w-full px-3 py-2 rounded-xl text-sm bg-pink-50 dark:bg-plum-900 border border-pink-200 dark:border-pink-800/60 text-rose-950 dark:text-white focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-pink-700 dark:text-pink-300 mb-1">الطريقة أو الوقت المقترح (اختياري)</label>
+          <input id="customTaskMeta" type="text" placeholder="مثال: 45 دقيقة • حل باليد" class="w-full px-3 py-2 rounded-xl text-sm bg-pink-50 dark:bg-plum-900 border border-pink-200 dark:border-pink-800/60 text-rose-950 dark:text-white focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button onclick="closeAddTaskModal()" class="px-4 py-2 rounded-xl bg-pink-100 dark:bg-plum-800 text-pink-700 dark:text-pink-200 text-xs font-bold">إلغاء</button>
+        <button onclick="saveCustomTask()" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-black">حفظ المهمة ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
+      <h3 class="text-base font-black text-rose-600 dark:text-rose-400 mb-2">⚠️ تأكيد تصفير التقدم</h3>
+      <p class="text-xs text-slate-600 dark:text-pink-200 leading-relaxed mb-4">هل أنتِ متأكدة من مسح كل المهام المكتملة والملاحظات؟ يمكنك تصدير نسخة احتياطية أولاً.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-pink-100 dark:bg-plum-800 text-pink-700 dark:text-pink-200 text-xs font-bold">إلغاء</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-black">نعم، صفّري الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="fixed top-20 left-4 z-50 hidden px-4 py-2.5 rounded-2xl bg-rose-950 dark:bg-pink-100 text-white dark:text-rose-950 text-xs font-extrabold shadow-xl"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. SUBJECTS, AFFIRMATIONS & FIXED WEEKLY APPOINTMENTS
+    // =========================================================================
+    const SUBJECTS = {
+      chemistry: { name: 'كيمياء', icon: '🧪', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60', bar: 'bg-emerald-500' },
+      biology:   { name: 'أحياء', icon: '🧬', badge: 'bg-pink-100 text-pink-800 dark:bg-pink-950/70 dark:text-pink-300 border-pink-200 dark:border-pink-800/60', bar: 'bg-pink-500' },
+      physics:   { name: 'فيزياء', icon: '⚡', badge: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border-sky-200 dark:border-sky-800/60', bar: 'bg-sky-500' },
+      arabic:    { name: 'عربي', icon: '📖', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800/60', bar: 'bg-amber-500' },
+      english:   { name: 'إنجليزي', icon: '🇬🇧', badge: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border-rose-200 dark:border-rose-800/60', bar: 'bg-rose-500' },
+      quran:     { name: 'قرآن', icon: '🕌', badge: 'bg-teal-100 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border-teal-200 dark:border-teal-800/60', bar: 'bg-teal-500' }
+    };
+
+    const AFFIRMATIONS = [
+      '«وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا» — كل صفحة تذاكرينها بإخلاص هي خطوة حقيقية نحو البالطو الأبيض يا دكتورة زينب 🩺🩷',
+      '«وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ» — لا تنظري لما فات، المهم أن تبدئي اليوم وتستمري، والله لا يضيع أجر من أحسن عملاً ✨',
+      'القرآن لا يأخذ من وقت المذاكرة، بل يطرح البركة في كل دقيقة بعدها.. استمري يا حافظة كتاب الله ودكتورة المستقبل 🕌🩷',
+      'النجاح في الثانوية ليس للذكي فقط، بل للملتزمة التي تحل بيدها كل يوم حتى لو تعبت.. أنتِ قدها يا دكتورة زينب 🩺✨',
+      'كل 20 سؤال تحلينها اليوم في الكيمياء والأحياء تكسر حاجز النسيان وتقربك خطوة من حلم كلية الطب 🩷'
+    ];
+
+    const FIXED_APPOINTMENTS = {
+      'السبت':   { label: 'درس إنجليزي (11:30–1:30) + قرآن الشيخ الطيب (العودة بعد العصر)', style: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/50', icon: '📚🕌' },
+      'الأحد':   { label: 'قرآن عند الشيخ جلال (بعد صلاة العصر مباشرة)', style: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50', icon: '🕌' },
+      'الإثنين': { label: 'يوم ذهبي مفتوح بالكامل للمكثف (3 محاضرات + حل)', style: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/50', icon: '🌟' },
+      'الثلاثاء':{ label: 'درس إنجليزي (11:30–1:30) + قرآن الشيخ الطيب (العودة بعد العصر)', style: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/50', icon: '📚🕌' },
+      'الأربعاء':{ label: 'قرآن عند الأبلة أمل (بعد صلاة العصر مباشرة)', style: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50', icon: '🕌' },
+      'الخميس':  { label: 'يوم ذهبي مفتوح بالكامل للمكثف (3 محاضرات + حل)', style: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/50', icon: '🌟' },
+      'الجمعة':  { label: 'قرآن الشيخ جلال (بعد العصر) + مراجعة خفيفة وراحة نفسية', style: 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 border-teal-200 dark:border-teal-800/50', icon: '🌿🕌' }
+    };
+
+    const WEEK_SUMMARIES = {
+      1: '🎯 <strong>أهداف الأسبوع 1:</strong> إنعاش الباب 1 كيمياء بالورقة البيضاء (100+ سؤال) مع بداية الباب 4 • معسكر الأحياء (الدعامة والحركة) • تأسيس الباب 1 فيزياء (التيار والمقاومات) • مهمة محمد صلاح (الوحدة 1) • إنجليزي Unit 5 مع الدرس + بداية Unit 2.',
+      2: '🎯 <strong>أهداف الأسبوع 2:</strong> إنعاش نصف الباب 3 كيمياء + استكمال الباب 4 + بداية الباب 2 • معسكر الأحياء (التنسيق الهرموني) • تقفيل الباب 1 فيزياء (أوم وكيرشوف) • محمد صلاح (الوحدة 2) • تقفيل Unit 2 و 5 وبداية Unit 3.',
+      3: '🎯 <strong>أهداف الأسبوع 3:</strong> تقفيل الباب 2 كيمياء (كيفي وكمي) + متابعة الباب 4 • معسكر الأحياء (التكاثر في النبات والإنسان) • الباب 2 فيزياء (المغناطيسية وأجهزة القياس) • محمد صلاح (الوحدة 3) • تقفيل Unit 3 وبداية Unit 4 و 6.',
+      4: '🎯 <strong>أهداف الأسبوع 4 + الختام (أيام 22–30):</strong> تقفيل الباب 3 و 4 كيمياء • معسكر الأحياء (المناعة بالكامل) • الباب 3 فيزياء (الحث والدينامو) • محمد صلاح (الوحدة 4) • تقفيل Unit 4 و 6 + امتحانات شاملة.'
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 30-DAY CURRICULUM (TAILORED TO ZEINAB'S EXACT SCHEDULE)
+    // =========================================================================
+    const BASE_DAYS = [
+      // ==================== WEEK 1 (Days 1-7) ====================
+      { day: 1, week: 1, dayName: 'السبت', tasks: [
+        { id: 'd1_1', subject: 'quran', title: 'ورد الحفظ والمراجعة للشيخ الطيب بعد الفجر', meta: '45 د • ذروة الذاكرة الصباحية' },
+        { id: 'd1_2', subject: 'chemistry', title: 'إنعاش الدرس 1 و 2 باب 1 (الورقة البيضاء) + حل 30 سؤال', meta: '75 د • كسر حاجز النسيان' },
+        { id: 'd1_3', subject: 'english', title: 'تثبيت درس اليوم (Unit 5 كلمات وجرامر) + حل الواجب', meta: '60 د • بعد العودة من العصر' }
+      ]},
+      { day: 2, week: 1, dayName: 'الأحد', tasks: [
+        { id: 'd2_1', subject: 'biology', title: 'معسكر الأحياء: الدعامة في النبات + حل 35 سؤال فوراً', meta: '90 د • توقفي كل 20 د للتلخيص' },
+        { id: 'd2_2', subject: 'physics', title: 'الباب 1 فيزياء: التيار الكهربي وقانون أوم + حل 25 مسألة', meta: '90 د • 30% شرح / 70% حل' },
+        { id: 'd2_3', subject: 'chemistry', title: 'متابعة الباب 4 مع الأستاذ (الخلايا الجلفانية) + حل 20 سؤال', meta: '60 د • تثبيت الجديد أولاً بأول' },
+        { id: 'd2_4', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: الوحدة 1 نحو (همزات ولام) + نص متحرر', meta: '50 د • مساءً' }
+      ]},
+      { day: 3, week: 1, dayName: 'الإثنين', tasks: [
+        { id: 'd3_1', subject: 'chemistry', title: 'إنعاش الدرس 3 و 4 باب 1 (الحديد ومعادلاته بالورقة البيضاء) + حل 40 سؤال', meta: '90 د • مخطط الحديد الشامل' },
+        { id: 'd3_2', subject: 'biology', title: 'معسكر الأحياء: الدعامة في الإنسان (الهيكل العظمي) + حل 40 سؤال', meta: '90 د • التركيز على الرسومات' },
+        { id: 'd3_3', subject: 'physics', title: 'الباب 1 فيزياء: توصيل المقاومات (توالي وتوازي) + حل 30 مسألة', meta: '90 د • رسم الدوائر باليد' },
+        { id: 'd3_4', subject: 'english', title: 'تقفيل المتراكم: Unit 2 (كلمات + مشتقات + حل تدريبات)', meta: '60 د • 20 كلمة بالاسترجاع' }
+      ]},
+      { day: 4, week: 1, dayName: 'الثلاثاء', tasks: [
+        { id: 'd4_1', subject: 'quran', title: 'مراجعة ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd4_2', subject: 'english', title: 'مراجعة درس اليوم (Unit 5) + حل الواجب كاملاً', meta: '60 د • بعد العصر' },
+        { id: 'd4_3', subject: 'chemistry', title: 'حل 40 سؤال شامل على الباب 1 كيمياء (تخطينا الـ 100 سؤال!)', meta: '75 د • مساءً' }
+      ]},
+      { day: 5, week: 1, dayName: 'الأربعاء', tasks: [
+        { id: 'd5_1', subject: 'biology', title: 'معسكر الأحياء: الحركة في النبات والإنسان (انقباض العضلة) + حل 40 سؤال', meta: '90 د • فهم الرسومات البيانية' },
+        { id: 'd5_2', subject: 'physics', title: 'الباب 1 فيزياء: مسائل توصيل المقاومات الصعبة + قراءة الأميتر والفولتميتر', meta: '90 د • تدوين الأفكار في الكراسة' },
+        { id: 'd5_3', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: أدب الإحياء والبعث + بلاغة + قراءة متحررة', meta: '60 د • مساءً' },
+        { id: 'd5_4', subject: 'quran', title: 'تثبيت ورد الأبلة أمل قبل الذهاب بعد العصر', meta: '40 د • ظهراً' }
+      ]},
+      { day: 6, week: 1, dayName: 'الخميس', tasks: [
+        { id: 'd6_1', subject: 'chemistry', title: 'امتحان شامل على الباب 1 كيمياء + متابعة درس الباب 4 مع الأستاذ', meta: '90 د • تصحيح فوري' },
+        { id: 'd6_2', subject: 'biology', title: 'امتحان شامل على الفصل 1 أحياء (الدعامة والحركة) + مراجعة الأخطاء', meta: '80 د • تقفيل الفصل الأول' },
+        { id: 'd6_3', subject: 'physics', title: 'الباب 1 فيزياء: قانون أوم للدائرة المغلقة + حل 30 مسألة', meta: '90 د • 30% شرح / 70% حل' },
+        { id: 'd6_4', subject: 'english', title: 'Unit 2 (جرامر + حل 45 جملة اختياري + امتحان سريع)', meta: '60 د • تقفيل Unit 2' }
+      ]},
+      { day: 7, week: 1, dayName: 'الجمعة', tasks: [
+        { id: 'd7_1', subject: 'quran', title: 'سورة الكهف + مراجعة ورد الشيخ جلال بعد العصر', meta: '50 د • بركة يوم الجمعة' },
+        { id: 'd7_2', subject: 'chemistry', title: 'مراجعة كراسة الأخطاء الأسبوعية (كيمياء + أحياء + فيزياء)', meta: '45 د • استرجاع خفيف بدون ضغط' }
+      ]},
+
+      // ==================== WEEK 2 (Days 8-14) ====================
+      { day: 8, week: 2, dayName: 'السبت', tasks: [
+        { id: 'd8_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd8_2', subject: 'chemistry', title: 'إنعاش نصف الباب 3 (الاتزان الكيميائي ولوشاتيليه) + حل 35 سؤال', meta: '75 د • بالورقة البيضاء' },
+        { id: 'd8_3', subject: 'english', title: 'واجب درس اليوم (تقفيل Unit 5 + امتحان عليه)', meta: '60 د • بعد العصر' }
+      ]},
+      { day: 9, week: 2, dayName: 'الأحد', tasks: [
+        { id: 'd9_1', subject: 'biology', title: 'معسكر الأحياء: التنسيق الهرموني (النبات + النخامية + الدرقية) + حل 40 سؤال', meta: '90 د • جدول مقارنة الهرمونات' },
+        { id: 'd9_2', subject: 'physics', title: 'الباب 1 فيزياء: قانوني كيرشوف (شرح مركز + حل 20 مسألة)', meta: '90 د • رسم المسارات بوضوح' },
+        { id: 'd9_3', subject: 'chemistry', title: 'متابعة الباب 4 مع الأستاذ (الخلايا التحليلية وقوانين فاراداي)', meta: '70 د • حل 20 مسألة' },
+        { id: 'd9_4', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: الوحدة 2 نحو (المشتقات والمصادر) + نص متحرر', meta: '50 د • مساءً' }
+      ]},
+      { day: 10, week: 2, dayName: 'الإثنين', tasks: [
+        { id: 'd10_1', subject: 'chemistry', title: 'إنعاش الباب 3: مسائل Kc و Kp (حل 40 مسألة) + بداية الباب 2 (أنيونات HCl)', meta: '90 د • كسر حاجز الحل' },
+        { id: 'd10_2', subject: 'biology', title: 'معسكر الأحياء: باقي الغدد (الكظرية، البنكرياس، التناسلية) + حل 45 سؤال', meta: '90 د • تقفيل الهرمونات' },
+        { id: 'd10_3', subject: 'physics', title: 'تقفيل حل كيرشوف + امتحان شامل على الباب 1 فيزياء', meta: '90 د • إنجاز ضخم!' },
+        { id: 'd10_4', subject: 'english', title: 'تقفيل المتراكم: Unit 3 (كلمات + مشتقات + حل تدريبات)', meta: '60 د • استرجاع نشط' }
+      ]},
+      { day: 11, week: 2, dayName: 'الثلاثاء', tasks: [
+        { id: 'd11_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd11_2', subject: 'english', title: 'واجب درس اليوم (بداية Unit 6 مع الأستاذ)', meta: '60 د • بعد العصر' },
+        { id: 'd11_3', subject: 'biology', title: 'امتحان شامل على الفصل 2 أحياء (التنسيق الهرموني) + تصحيح', meta: '60 د • مساءً' }
+      ]},
+      { day: 12, week: 2, dayName: 'الأربعاء', tasks: [
+        { id: 'd12_1', subject: 'physics', title: 'بداية الباب 2 فيزياء: الفيض المغناطيسي والسلك المستقيم + حل 25 مسألة', meta: '90 د • قاعدة أمبير لليد اليمنى' },
+        { id: 'd12_2', subject: 'chemistry', title: 'الباب 2 كيمياء: أنيونات H2SO4 وكلوريد الباريوم بالخرائط + حل 35 سؤال', meta: '90 د • الورقة البيضاء للألوان' },
+        { id: 'd12_3', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: المدارس الرومانتيكية + قراءة متحررة + بلاغة', meta: '55 د • مساءً' },
+        { id: 'd12_4', subject: 'quran', title: 'تثبيت ورد الأبلة أمل قبل العصر', meta: '40 د • ظهراً' }
+      ]},
+      { day: 13, week: 2, dayName: 'الخميس', tasks: [
+        { id: 'd13_1', subject: 'chemistry', title: 'استكمال الباب 3 (الاتزان الأيوني و pH) + حل 35 سؤال', meta: '90 د • تثبيت القوانين' },
+        { id: 'd13_2', subject: 'biology', title: 'معسكر الأحياء: التكاثر اللاجنسي وتعاقب الأجيال + حل 40 سؤال', meta: '90 د • رسم دورات الحياة' },
+        { id: 'd13_3', subject: 'physics', title: 'الباب 2 فيزياء: الملف الدائري واللولبي + حل 30 مسألة', meta: '90 د • 30% شرح / 70% حل' },
+        { id: 'd13_4', subject: 'english', title: 'Unit 3 (جرامر + حل 45 جملة + امتحان سريع)', meta: '60 د • تقفيل Unit 3' }
+      ]},
+      { day: 14, week: 2, dayName: 'الجمعة', tasks: [
+        { id: 'd14_1', subject: 'quran', title: 'سورة الكهف + ورد الشيخ جلال بعد العصر', meta: '50 د • بركة الجمعة' },
+        { id: 'd14_2', subject: 'biology', title: 'مراجعة كراسة الأخطاء الأسبوعية + نصف يوم راحة نفسية', meta: '45 د • تجديد الشغف 🩷' }
+      ]},
+
+      // ==================== WEEK 3 (Days 15-21) ====================
+      { day: 15, week: 3, dayName: 'السبت', tasks: [
+        { id: 'd15_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd15_2', subject: 'chemistry', title: 'الباب 2 كيمياء: الكشف عن الكاتيونات بالخرائط + حل 40 سؤال', meta: '75 د • تقفيل التحليل الكيفي' },
+        { id: 'd15_3', subject: 'english', title: 'واجب درس اليوم (استكمال Unit 6)', meta: '60 د • بعد العصر' }
+      ]},
+      { day: 16, week: 3, dayName: 'الأحد', tasks: [
+        { id: 'd16_1', subject: 'biology', title: 'معسكر الأحياء: التكاثر في النباتات الزهرية + حل 40 سؤال', meta: '90 د • رسومات المبيض والمتك' },
+        { id: 'd16_2', subject: 'physics', title: 'الباب 2 فيزياء: القوة المغناطيسية وعزم الازدواج + حل 30 مسألة', meta: '90 د • قاعدة فلمنج لليد اليسرى' },
+        { id: 'd16_3', subject: 'chemistry', title: 'متابعة الباب 4 مع الأستاذ (التطبيقات: الطلاء واستخلاص الألومنيوم)', meta: '70 د • حل 25 سؤال' },
+        { id: 'd16_4', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: الوحدة 3 نحو (النواسخ) + نص متحرر', meta: '50 د • مساءً' }
+      ]},
+      { day: 17, week: 3, dayName: 'الإثنين', tasks: [
+        { id: 'd17_1', subject: 'chemistry', title: 'الباب 2 كيمياء: مسائل المعايرة (مباشرة ومخاليط) حل 25 مسألة باليد', meta: '90 د • التحليل الكمي' },
+        { id: 'd17_2', subject: 'biology', title: 'معسكر الأحياء: التكاثر في الإنسان (الجهاز الذكري والأنثوي ودورة الطمث) + حل 45 سؤال', meta: '90 د • أهم جزء في الامتحان' },
+        { id: 'd17_3', subject: 'physics', title: 'الباب 2 فيزياء: أجهزة القياس (جلفانومتر، أميتر، فولتميتر) + حل 30 مسألة', meta: '90 د • القوانين والعلاقات' },
+        { id: 'd17_4', subject: 'english', title: 'تقفيل المتراكم: Unit 4 (كلمات + مشتقات + حل تدريبات)', meta: '60 د • استرجاع نشط' }
+      ]},
+      { day: 18, week: 3, dayName: 'الثلاثاء', tasks: [
+        { id: 'd18_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd18_2', subject: 'english', title: 'واجب درس اليوم + امتحان شامل على Unit 6', meta: '60 د • بعد العصر' },
+        { id: 'd18_3', subject: 'chemistry', title: 'الباب 2 كيمياء: مسائل التطاير والترسيب (حل 20 مسألة باليد)', meta: '70 د • مساءً' }
+      ]},
+      { day: 19, week: 3, dayName: 'الأربعاء', tasks: [
+        { id: 'd19_1', subject: 'biology', title: 'معسكر الأحياء: الإخصاب والحمل والتوائم ووسائل منع الحمل + حل 40 سؤال', meta: '90 د • تقفيل التكاثر' },
+        { id: 'd19_2', subject: 'physics', title: 'الباب 2 فيزياء: الأوميتر (شرح + حل 25 مسألة) + مراجعة أجهزة القياس', meta: '90 د • أفكار امتحانات' },
+        { id: 'd19_3', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: استكمال الوحدة 3 نحو + قراءة متحررة وبلاغة', meta: '55 د • مساءً' },
+        { id: 'd19_4', subject: 'quran', title: 'تثبيت ورد الأبلة أمل قبل العصر', meta: '40 د • ظهراً' }
+      ]},
+      { day: 20, week: 3, dayName: 'الخميس', tasks: [
+        { id: 'd20_1', subject: 'chemistry', title: 'امتحان شامل على الباب 2 كيمياء (كيفي وكمي) + تصحيح الأخطاء', meta: '90 د • إنجاز ضخم!' },
+        { id: 'd20_2', subject: 'biology', title: 'امتحان شامل على الفصل 3 أحياء (التكاثر بالكامل)', meta: '85 د • تثبيت التكاثر' },
+        { id: 'd20_3', subject: 'physics', title: 'امتحان شامل على الباب 2 فيزياء (المغناطيسية وأجهزة القياس)', meta: '90 د • تقييم شامل' },
+        { id: 'd20_4', subject: 'english', title: 'Unit 4 (جرامر + حل 45 جملة + امتحان سريع)', meta: '60 د • تقفيل المتراكم بالكامل 🎉' }
+      ]},
+      { day: 21, week: 3, dayName: 'الجمعة', tasks: [
+        { id: 'd21_1', subject: 'quran', title: 'سورة الكهف + ورد الشيخ جلال بعد العصر', meta: '50 د • بركة الجمعة' },
+        { id: 'd21_2', subject: 'physics', title: 'مراجعة كراسة الأخطاء للأسبوع الثالث + راحة نفسية تامة', meta: '45 د • شحن الطاقة للأسبوع الأخير' }
+      ]},
+
+      // ==================== WEEK 4 + FINALE (Days 22-30) ====================
+      { day: 22, week: 4, dayName: 'السبت', tasks: [
+        { id: 'd22_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd22_2', subject: 'chemistry', title: 'تقفيل الباب 3 كيمياء (التميؤ وحاصل الإذابة Ksp) + حل 35 سؤال', meta: '75 د • بالورقة البيضاء' },
+        { id: 'd22_3', subject: 'english', title: 'واجب درس اليوم + مراجعة مهارات الترجمة والـ Essay', meta: '60 د • بعد العصر' }
+      ]},
+      { day: 23, week: 4, dayName: 'الأحد', tasks: [
+        { id: 'd23_1', subject: 'biology', title: 'معسكر الأحياء: المناعة في النبات + الجهاز الليمفاوي + حل 40 سؤال', meta: '90 د • خريطة ذهنية للمناعة' },
+        { id: 'd23_2', subject: 'physics', title: 'بداية الباب 3 فيزياء: قانون فاراداي ولنز والسلك المستقيم + حل 30 مسألة', meta: '90 د • 30% شرح / 70% حل' },
+        { id: 'd23_3', subject: 'chemistry', title: 'امتحان شامل على الباب 3 كيمياء (الاتزان بالكامل)', meta: '75 د • تقفيل الباب 3' },
+        { id: 'd23_4', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: الوحدة 4 نحو (المفاعيل والحال والتمييز) + نص متحرر', meta: '55 د • مساءً' }
+      ]},
+      { day: 24, week: 4, dayName: 'الإثنين', tasks: [
+        { id: 'd24_1', subject: 'biology', title: 'معسكر الأحياء: آلية عمل الجهاز المناعي (خطوط الدفاع 1 و 2 و 3) + حل 45 سؤال', meta: '90 د • تقفيل المناعة' },
+        { id: 'd24_2', subject: 'physics', title: 'الباب 3 فيزياء: الحث المتبادل والذاتي والتيارات الدوامية + حل 30 مسألة', meta: '90 د • مسائل نمو التيار' },
+        { id: 'd24_3', subject: 'chemistry', title: 'تقفيل ومراجعة الباب 4 كيمياء (الكهربية بالكامل) + حل 40 سؤال', meta: '90 د • ربط الجلفانية والتحليلية' },
+        { id: 'd24_4', subject: 'english', title: 'مراجعة القصة (Great Expectations) الفصول 1–6 + أسئلة نقدية', meta: '55 د • مساءً' }
+      ]},
+      { day: 25, week: 4, dayName: 'الثلاثاء', tasks: [
+        { id: 'd25_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd25_2', subject: 'english', title: 'واجب درس اليوم + امتحان شامل على Units 1–6', meta: '65 د • بعد العصر' },
+        { id: 'd25_3', subject: 'biology', title: 'امتحان شامل على الفصل 4 أحياء (المناعة بالكامل)', meta: '65 د • مساءً' }
+      ]},
+      { day: 26, week: 4, dayName: 'الأربعاء', tasks: [
+        { id: 'd26_1', subject: 'physics', title: 'الباب 3 فيزياء: الدينامو (اللحظية، العظمى، الفعالة، المتوسطة) + حل 35 مسألة', meta: '90 د • زوايا الدوران والتقويم' },
+        { id: 'd26_2', subject: 'chemistry', title: 'امتحان شامل على الباب 4 كيمياء (الكهربية) + تصحيح الأخطاء', meta: '80 د • إنجاز 4 أبواب كيمياء!' },
+        { id: 'd26_3', subject: 'arabic', title: 'مهمة محمد صلاح 4×1: استكمال الوحدة 4 (الاستثناء والمنادى) + امتحان شامل 1–4', meta: '60 د • مساءً' },
+        { id: 'd26_4', subject: 'quran', title: 'تثبيت ورد الأبلة أمل قبل العصر', meta: '40 د • ظهراً' }
+      ]},
+      { day: 27, week: 4, dayName: 'الخميس', tasks: [
+        { id: 'd27_1', subject: 'physics', title: 'الباب 3 فيزياء: المحول والمحرك الكهربي + امتحان شامل الباب 3', meta: '90 د • تقفيل أول 3 أبواب فيزياء' },
+        { id: 'd27_2', subject: 'biology', title: 'مراجعة مجمعة وحل نموذج شامل على (الدعامة + الهرمونات + التكاثر + المناعة)', meta: '90 د • استرجاع نشط' },
+        { id: 'd27_3', subject: 'chemistry', title: 'مراجعة الورقة البيضاء لكل معادلات الأبواب 1–4 كيمياء', meta: '75 د • تثبيت طويل المدى' },
+        { id: 'd27_4', subject: 'english', title: 'حل امتحان إنجليزي شامل (قطع + ترجمة + جرامر + مقال)', meta: '60 د • مساءً' }
+      ]},
+      { day: 28, week: 4, dayName: 'الجمعة', tasks: [
+        { id: 'd28_1', subject: 'quran', title: 'سورة الكهف + ورد الشيخ جلال بعد العصر', meta: '50 د • بركة الجمعة' },
+        { id: 'd28_2', subject: 'chemistry', title: 'قراءة هادئة لكراسة الأخطاء لكل المواد + راحة قبل يومي الختام', meta: '40 د • استعداد نفسي' }
+      ]},
+      { day: 29, week: 4, dayName: 'السبت', tasks: [
+        { id: 'd29_1', subject: 'quran', title: 'ورد الشيخ الطيب بعد الفجر', meta: '45 د • صباحاً' },
+        { id: 'd29_2', subject: 'chemistry', title: 'امتحان محاكاة شامل كيمياء (الأبواب 1، 2، 3، 4)', meta: '90 د • تقييم الحصاد' },
+        { id: 'd29_3', subject: 'english', title: 'واجب الدرس + مراجعة تريكات الامتحان الشامل', meta: '55 د • بعد العصر' }
+      ]},
+      { day: 30, week: 4, dayName: 'الأحد', tasks: [
+        { id: 'd30_1', subject: 'biology', title: 'امتحان محاكاة شامل أحياء (4 فصول كاملة) — فخورة بكِ يا دكتورة!', meta: '90 د • ختام المعسكر' },
+        { id: 'd30_2', subject: 'physics', title: 'امتحان محاكاة شامل فيزياء (الأبواب 1، 2، 3)', meta: '90 د • ختام الكهربية والمغناطيسية' },
+        { id: 'd30_3', subject: 'quran', title: 'ورد الشيخ جلال + سجدة شكر واحتفال بإنجاز الـ 30 يوم 🩺🩷🎉', meta: 'مكافأة • أنتِ بطلة!' }
+      ]}
+    ];
+
+    const PRAYERS_LIST = [
+      { id: 'fajr', label: 'صلاة الفجر', icon: '🌅' },
+      { id: 'dhuhr', label: 'صلاة الظهر', icon: '☀️' },
+      { id: 'asr', label: 'صلاة العصر', icon: '🌤️' },
+      { id: 'maghrib', label: 'صلاة المغرب', icon: '🌇' },
+      { id: 'isha', label: 'صلاة العشاء', icon: '🌙' },
+      { id: 'quranHifz', label: 'ورد الحفظ والمراجعة', icon: '📖' },
+      { id: 'azkarAM', label: 'أذكار الصباح', icon: '✨' },
+      { id: 'azkarPM', label: 'أذكار المساء', icon: '🩷' }
+    ];
+
+    const ROUTINE_TEMPLATES = {
+      satTue: [
+        { time: '5:00 – 6:15 ص', icon: '🌅', title: 'صلاة الفجر + أذكار الصباح + ورد القرآن للشيخ الطيب', desc: 'أقوى وقت للحفظ وتثبيت الآيات بذهن صافٍ تماماً.' },
+        { time: '6:30 – 8:00 ص', icon: '🧪', title: 'بلوك مذاكرة صباحي (كيمياء أو أحياء — الورقة البيضاء)', desc: '90 دقيقة صافي قبل النزول للدرس.' },
+        { time: '8:00 – 11:00 ص', icon: '☕', title: 'إفطار متوازن + راحة + تجهيز للنزول', desc: 'مراجعة سريعة لكلمات الإنجليزي قبل الدرس.' },
+        { time: '11:30 ص – 1:30 ظ', icon: '🇬🇧', title: 'درس الإنجليزي', desc: 'تركيز كامل وتدوين الملاحظات أثناء الحصة.' },
+        { time: '1:30 – 4:15 م', icon: '🕌', title: 'قرآن عند الشيخ الطيب (العودة للبيت بعد العصر)', desc: 'بارك الله في وقتك وحفظك يا دكتورة.' },
+        { time: '4:30 – 6:00 م', icon: '🍽️', title: 'الغداء + قيلولة عصبية NSDR (20 دقيقة)', desc: 'إعادة شحن الطاقة بعد يوم الدروس الطويل.' },
+        { time: '6:00 – 7:30 م', icon: '✍️', title: 'بلوك المساء 1: تثبيت واجب الإنجليزي', desc: 'حل الواجب وهو لسه طازج في ذهنك.' },
+        { time: '8:00 – 9:30 م', icon: '⚡', title: 'بلوك المساء 2: حل مكثف (كيمياء أو أحياء)', desc: 'إكمال هدف الـ 5 ساعات صافي بدون ضغط.' },
+        { time: '10:30 م – 5:00 ص', icon: '😴', title: 'نوم عميق (6.5 ساعات) لتثبيت الذاكرة', desc: 'الحُصين ينقل ما ذاكرتيه للذاكرة طويلة المدى.' }
+      ],
+      sunWedFri: [
+        { time: '5:00 – 6:00 ص', icon: '🌅', title: 'الفجر + أذكار + مراجعة ورد الشيخ جلال / الأبلة أمل', desc: 'بركة البكور وتثبيت الحفظ.' },
+        { time: '6:30 – 8:00 ص', icon: '🧬', title: 'بلوك تركيز عميق 1 (أحياء أو كيمياء — 90 دقيقة)', desc: 'ذروة القشرة الجبهية للحفظ والفهم.' },
+        { time: '8:20 – 9:50 ص', icon: '⚡', title: 'بلوك تركيز عميق 2 (فيزياء — 90 دقيقة)', desc: 'شرح مركز 30% + حل مسائل 70%.' },
+        { time: '10:00 – 11:00 ص', icon: '🥐', title: 'إفطار + راحة بدون موبايل', desc: 'شرب ماء وإطالة خفيفة.' },
+        { time: '11:00 – 12:30 ظ', icon: '🧪', title: 'بلوك تركيز عميق 3 (كيمياء أو عربي محمد صلاح)', desc: 'استرجاع نشط وحل تدريبات.' },
+        { time: '12:30 – 3:00 م', icon: '🍽️', title: 'الظهر + الغداء + قيلولة NSDR (25 دقيقة)', desc: 'تصفير إرهاق الصباح.' },
+        { time: '3:30 – 5:30 م', icon: '🕌', title: 'صلاة العصر + حلقة القرآن (الشيخ جلال / الأبلة أمل)', desc: 'بعد صلاة العصر مباشرة.' },
+        { time: '6:30 – 8:00 م', icon: '📖', title: 'بلوك المساء: عربي متحرر + مراجعة الأخطاء', desc: 'خفيف ومثمر قبل العشاء.' },
+        { time: '10:30 م – 5:00 ص', icon: '😴', title: 'نوم عميق (6.5 ساعات)', desc: 'نوم هادئ بعيداً عن الشاشات.' }
+      ],
+      monThu: [
+        { time: '5:00 – 6:00 ص', icon: '🌅', title: 'الفجر + أذكار الصباح + ورد قرآن خفيف', desc: 'بداية مباركة لليوم الذهبي.' },
+        { time: '6:15 – 7:45 ص', icon: '🧪', title: 'المحاضرة/البلوك 1 (90 د): كيمياء (ورقة بيضاء + حل)', desc: 'أقوى تركيز في اليوم لأصعب مادة.' },
+        { time: '8:05 – 9:35 ص', icon: '🧬', title: 'المحاضرة/البلوك 2 (90 د): معسكر الأحياء + حل فوري', desc: 'توقفي كل 20 دقيقة للتلخيص.' },
+        { time: '9:35 – 10:30 ص', icon: '🥐', title: 'إفطار متوازن + راحة تامة بدون يوتيوب', desc: 'إعادة شحن الدوبامين.' },
+        { time: '10:30 – 12:00 ظ', icon: '⚡', title: 'المحاضرة/البلوك 3 (90 د): فيزياء (شرح + مسائل)', desc: 'تقفيل الـ 3 محاضرات قبل الظهر!' },
+        { time: '12:00 – 2:30 م', icon: '🍽️', title: 'الظهر + الغداء + قيلولة عصبية NSDR (25 دقيقة)', desc: 'ضرورية جداً في الأيام الذهبية.' },
+        { time: '3:00 – 4:30 م', icon: '🇬🇧', title: 'بلوك الظهيرة: تقفيل المتراكم إنجليزي (Units 2–4)', desc: '20 كلمة + جرامر + حل.' },
+        { time: '5:30 – 7:00 م', icon: '✍️', title: 'بلوك الحل الحر + تدوين كراسة الأخطاء', desc: 'تخطيتِ 6.5 ساعات صافي مذاكرة بامتياز!' },
+        { time: '10:30 م – 5:00 ص', icon: '😴', title: 'نوم عميق (6.5 ساعات)', desc: 'تثبيت كل ما أنجزتيه في اليوم الذهبي.' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    const STORE_KEY = 'dr_zeinab_30day_v1';
+    const TODAY_STR = new Date().toISOString().slice(0, 10);
+
+    let state = {
+      theme: 'light',
+      activeTab: 'schedule',
+      activeWeek: 1,
+      filter: 'all',
+      routineType: 'satTue',
+      affirmIdx: 0,
+      completed: {},      // { taskId: true }
+      customTasks: {},    // { dayNum: [ { id, subject, title, meta } ] }
+      dayHours: {},       // { dayNum: number }
+      dayNotes: {},       // { dayNum: string }
+      prayersByDate: {},  // { 'YYYY-MM-DD': { fajr: true, ... } }
+      timerSessions: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) { console.error(e); }
+      applyTheme();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function getDayTasks(dayObj) {
+      const custom = state.customTasks[dayObj.day] || [];
+      return [...dayObj.tasks, ...custom];
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & TABS
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.top-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'top-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-pink-500 text-white shadow-md shadow-pink-500/25'
+          : 'top-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-pink-100/70 dark:bg-plum-850 text-pink-800 dark:text-pink-200 hover:bg-pink-200/70';
+      });
+
+      document.querySelectorAll('.bot-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'bot-tab-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-black text-pink-600 dark:text-pink-400 bg-pink-100/80 dark:bg-plum-800'
+          : 'bot-tab-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-bold text-slate-500 dark:text-pink-300/60';
+      });
+
+      if (tabId === 'routine') { renderPrayers(); renderRoutineBlocks(); }
+      if (tabId === 'timer') { renderHeatmap(); renderSubjectBars(); }
+    }
+
+    function nextAffirmation() {
+      state.affirmIdx = (state.affirmIdx + 1) % AFFIRMATIONS.length;
+      saveState();
+      document.getElementById('affirmationText').textContent = AFFIRMATIONS[state.affirmIdx];
+    }
+
+    // =========================================================================
+    // 5. TAB 1: WEEKLY & 30-DAY SCHEDULE RENDERING
+    // =========================================================================
+    function selectWeek(w) {
+      state.activeWeek = w;
+      saveState();
+      updateWeekPills();
+      renderWeekDays();
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      saveState();
+      updateFilterChips();
+      renderWeekDays();
+    }
+
+    function updateWeekPills() {
+      document.querySelectorAll('.week-pill').forEach(btn => {
+        const active = Number(btn.dataset.week) === state.activeWeek;
+        btn.className = active
+          ? 'week-pill text-right p-3 rounded-2xl border transition bg-pink-500 text-white border-pink-500 shadow-md shadow-pink-500/25'
+          : 'week-pill text-right p-3 rounded-2xl border transition bg-pink-50/70 dark:bg-plum-900/70 border-pink-200/70 dark:border-pink-900/40 text-rose-900 dark:text-pink-100 hover:bg-pink-100/80';
+      });
+      document.getElementById('weekSummaryBanner').innerHTML = WEEK_SUMMARIES[state.activeWeek];
+    }
+
+    function updateFilterChips() {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-black transition bg-rose-950 dark:bg-pink-400 text-white dark:text-rose-950 shadow-sm'
+          : 'filter-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-pink-100/70 dark:bg-plum-850 text-pink-800 dark:text-pink-200';
+      });
+    }
+
+    function renderWeekDays() {
+      const container = document.getElementById('weekDaysList');
+      const days = BASE_DAYS.filter(d => d.week === state.activeWeek);
+
+      container.innerHTML = days.map(dayObj => {
+        const allTasks = getDayTasks(dayObj);
+        const visibleTasks = state.filter === 'all' ? allTasks : allTasks.filter(t => t.subject === state.filter);
+        const doneCount = allTasks.filter(t => state.completed[t.id]).length;
+        const pct = allTasks.length ? Math.round((doneCount / allTasks.length) * 100) : 0;
+        const appt = FIXED_APPOINTMENTS[dayObj.dayName];
+        const hours = state.dayHours[dayObj.day] ?? 0;
+        const note = state.dayNotes[dayObj.day] || '';
+
+        const tasksHtml = visibleTasks.length ? visibleTasks.map(t => {
+          const s = SUBJECTS[t.subject] || SUBJECTS.chemistry;
+          const isDone = !!state.completed[t.id];
+          const isCustom = t.id.startsWith('custom_');
+          return `
+            <div class="flex items-start gap-3 p-3 rounded-2xl border transition ${
+              isDone
+                ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800/50'
+                : 'bg-white/75 dark:bg-plum-900/60 border-pink-100 dark:border-pink-900/40 hover:border-pink-300'
+            }">
+              <label class="cursor-pointer mt-0.5 shrink-0">
+                <input type="checkbox" class="task-chk hidden" ${isDone ? 'checked' : ''} onchange="toggleTask(${dayObj.day}, '${t.id}')" />
+                <span class="chk-box w-5 h-5 rounded-md border-2 border-pink-300 dark:border-pink-700 flex items-center justify-center transition">
+                  <svg class="w-3.5 h-3.5 text-white opacity-0 transform scale-75 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </label>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${s.badge}">
+                    ${s.icon} ${s.name}
+                  </span>
+                  ${t.meta ? `<span class="text-[10px] font-bold text-slate-500 dark:text-pink-300/70">${escapeHtml(t.meta)}</span>` : ''}
+                </div>
+                <div class="text-xs sm:text-sm font-bold leading-relaxed ${isDone ? 'line-through text-slate-400 dark:text-pink-300/40' : 'text-rose-950 dark:text-pink-50'}">
+                  ${escapeHtml(t.title)}
+                </div>
+              </div>
+              ${isCustom ? `<button onclick="deleteCustomTask(${dayObj.day}, '${t.id}')" title="حذف المهمة" class="text-rose-400 hover:text-rose-600 text-xs font-bold px-1.5">✕</button>` : ''}
+            </div>
+          `;
+        }).join('') : `<div class="text-center py-4 text-xs text-slate-400">لا توجد مهام لهذه المادة في هذا اليوم.</div>`;
+
+        return `
+          <article id="day-card-${dayObj.day}" class="glass-card rounded-3xl overflow-hidden ${pct === 100 ? 'ring-2 ring-emerald-400/60' : ''}">
+            <!-- Day Header -->
+            <div class="px-4 py-3.5 bg-pink-50/70 dark:bg-plum-850/70 border-b border-pink-100 dark:border-pink-900/40 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl flex flex-col items-center justify-center font-black shrink-0 ${
+                  pct === 100 ? 'bg-emerald-500 text-white' : 'bg-gradient-to-br from-pink-500 to-rose-500 text-white'
+                }">
+                  <span class="text-[9px] leading-none opacity-90">يوم</span>
+                  <span class="text-sm leading-tight">${dayObj.day}</span>
+                </div>
+                <div>
+                  <h3 class="text-sm sm:text-base font-black text-rose-950 dark:text-white">اليوم ${dayObj.day} — ${dayObj.dayName}</h3>
+                  <div class="text-[11px] font-bold text-pink-600 dark:text-pink-300">الإنجاز: ${doneCount}/${allTasks.length} (${pct}%)</div>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${appt.style}">
+                <span>${appt.icon}</span> ${appt.label}
+              </span>
+            </div>
+
+            <!-- Tasks Body -->
+            <div class="p-4 space-y-2.5">
+              ${tasksHtml}
+
+              <!-- Add Custom Task + Net Study Hours Slider -->
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-pink-100/80 dark:border-pink-900/30">
+                <button onclick="openAddTaskModal(${dayObj.day})" class="self-start px-3 py-1.5 rounded-xl bg-pink-100/80 dark:bg-plum-800 hover:bg-pink-200/80 text-pink-700 dark:text-pink-200 text-xs font-extrabold transition">
+                  + إضافة مهمة خاصة لليوم
+                </button>
+
+                <div class="flex items-center gap-2 bg-pink-50/80 dark:bg-plum-900/70 px-3 py-1.5 rounded-xl border border-pink-100 dark:border-pink-900/40">
+                  <span class="text-[11px] font-bold text-pink-700 dark:text-pink-300">ساعات اليوم:</span>
+                  <input type="range" min="0" max="10" step="0.5" value="${hours}" oninput="setDayHours(${dayObj.day}, this.value)" class="w-24 accent-pink-500 cursor-pointer" />
+                  <span id="hrs-lbl-${dayObj.day}" class="text-xs font-black tabular-nums ${hours >= 5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-900 dark:text-pink-100'}">${hours} س ${hours >= 5 ? '✓' : ''}</span>
+                </div>
+              </div>
+
+              <!-- Quick Daily Note -->
+              <input type="text" value="${escapeHtml(note)}" oninput="setDayNote(${dayObj.day}, this.value)" placeholder="📝 ملاحظة سريعة أو فكرة سؤال لليوم..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-pink-50/60 dark:bg-plum-900/50 border border-pink-100 dark:border-pink-900/40 text-rose-950 dark:text-pink-100 placeholder-pink-400/80 focus:outline-none focus:ring-2 focus:ring-pink-400/40" />
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleTask(dayNum, taskId) {
+      const wasDone = !!state.completed[taskId];
+      if (wasDone) delete state.completed[taskId];
+      else state.completed[taskId] = true;
+      saveState();
+
+      // Check if day just hit 100% -> trigger confetti!
+      if (!wasDone) {
+        const dayObj = BASE_DAYS.find(d => d.day === dayNum);
+        const all = getDayTasks(dayObj);
+        if (all.length > 0 && all.every(t => state.completed[t.id])) {
+          launchConfetti();
+          showToast(`🎉 أحسنتِ يا دكتورة زينب! أنجزتِ اليوم ${dayNum} بنسبة 100% 🩺🩷`);
+        }
+      }
+      updateOverallStats();
+      renderWeekDays();
+    }
+
+    function setDayHours(dayNum, val) {
+      state.dayHours[dayNum] = Number(val);
+      saveState();
+      const lbl = document.getElementById(`hrs-lbl-${dayNum}`);
+      if (lbl) {
+        lbl.textContent = `${val} س ${Number(val) >= 5 ? '✓' : ''}`;
+        lbl.className = `text-xs font-black tabular-nums ${Number(val) >= 5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-900 dark:text-pink-100'}`;
+      }
+    }
+
+    function setDayNote(dayNum, val) {
+      state.dayNotes[dayNum] = val;
+      saveState();
+    }
+
+    // Custom Task Modal
+    let addTaskTargetDay = 1;
+    function openAddTaskModal(dayNum) {
+      addTaskTargetDay = dayNum;
+      document.getElementById('addTaskDayLabel').textContent = dayNum;
+      document.getElementById('customTaskTitle').value = '';
+      document.getElementById('customTaskMeta').value = '';
+      const m = document.getElementById('addTaskModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAddTaskModal() {
+      const m = document.getElementById('addTaskModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveCustomTask() {
+      const title = document.getElementById('customTaskTitle').value.trim();
+      if (!title) { showToast('⚠️ اكتبي عنوان المهمة أولاً'); return; }
+      const subject = document.getElementById('customTaskSubj').value;
+      const meta = document.getElementById('customTaskMeta').value.trim() || 'مهمة مضافة';
+      if (!state.customTasks[addTaskTargetDay]) state.customTasks[addTaskTargetDay] = [];
+      state.customTasks[addTaskTargetDay].push({ id: `custom_${Date.now()}`, subject, title, meta });
+      saveState();
+      closeAddTaskModal();
+      updateOverallStats();
+      renderWeekDays();
+      showToast('✅ تمت إضافة المهمة بنجاح');
+    }
+    function deleteCustomTask(dayNum, taskId) {
+      if (!state.customTasks[dayNum]) return;
+      state.customTasks[dayNum] = state.customTasks[dayNum].filter(t => t.id !== taskId);
+      delete state.completed[taskId];
+      saveState();
+      updateOverallStats();
+      renderWeekDays();
+    }
+
+    // =========================================================================
+    // 6. TAB 2: PRAYERS & BIOLOGICAL ROUTINE
+    // =========================================================================
+    function renderPrayers() {
+      const todayData = state.prayersByDate[TODAY_STR] || {};
+      const doneCount = PRAYERS_LIST.filter(p => todayData[p.id]).length;
+      document.getElementById('prayerScoreBadge').textContent = `${doneCount} / ${PRAYERS_LIST.length} مكتمل`;
+
+      document.getElementById('prayerGrid').innerHTML = PRAYERS_LIST.map(p => {
+        const checked = !!todayData[p.id];
+        return `
+          <button onclick="togglePrayer('${p.id}')" class="p-3 rounded-2xl border text-right transition flex items-center justify-between gap-2 ${
+            checked
+              ? 'bg-emerald-500/15 border-emerald-400 text-emerald-800 dark:text-emerald-200'
+              : 'bg-pink-50/60 dark:bg-plum-900/60 border-pink-100 dark:border-pink-900/40 text-rose-950 dark:text-pink-100'
+          }">
+            <span class="text-xs font-extrabold flex items-center gap-1.5"><span>${p.icon}</span> ${p.label}</span>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${checked ? 'bg-emerald-500 text-white' : 'bg-pink-200/70 dark:bg-plum-800 text-transparent'}">✓</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePrayer(id) {
+      if (!state.prayersByDate[TODAY_STR]) state.prayersByDate[TODAY_STR] = {};
+      state.prayersByDate[TODAY_STR][id] = !state.prayersByDate[TODAY_STR][id];
+      saveState();
+      renderPrayers();
+    }
+
+    function selectRoutineType(type) {
+      state.routineType = type;
+      saveState();
+      renderRoutineBlocks();
+    }
+
+    function renderRoutineBlocks() {
+      document.querySelectorAll('.rtype-btn').forEach(btn => {
+        const active = btn.dataset.rtype === state.routineType;
+        btn.className = active
+          ? 'rtype-btn p-3 rounded-2xl border text-right transition bg-pink-500 text-white border-pink-500 shadow-md shadow-pink-500/20'
+          : 'rtype-btn p-3 rounded-2xl border text-right transition bg-pink-50/70 dark:bg-plum-900/70 border-pink-200/70 dark:border-pink-900/40 text-rose-950 dark:text-pink-100';
+      });
+
+      const list = ROUTINE_TEMPLATES[state.routineType] || ROUTINE_TEMPLATES.satTue;
+      document.getElementById('routineBlocksContainer').innerHTML = list.map(b => `
+        <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-plum-900/70 border border-pink-100 dark:border-pink-900/40 border-r-4 border-r-pink-500 flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="sm:w-36 shrink-0 text-[11px] font-black text-pink-700 dark:text-pink-300 bg-pink-50 dark:bg-plum-850 px-2.5 py-1 rounded-lg inline-block self-start">
+            ${b.time}
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xs sm:text-sm font-black text-rose-950 dark:text-white flex items-center gap-1.5"><span>${b.icon}</span> ${b.title}</h4>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-pink-200/80 mt-0.5">${b.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. OVERALL STATS, HEATMAP & SUBJECT BARS
+    // =========================================================================
+    function updateOverallStats() {
+      let total = 0, done = 0;
+      for (let w = 1; w <= 4; w++) {
+        let wt = 0, wd = 0;
+        BASE_DAYS.filter(d => d.week === w).forEach(d => {
+          getDayTasks(d).forEach(t => { wt++; if (state.completed[t.id]) wd++; });
+        });
+        const wp = wt ? Math.round((wd / wt) * 100) : 0;
+        const el = document.getElementById(`wPct${w}`);
+        if (el) el.textContent = `${wp}%`;
+      }
+
+      BASE_DAYS.forEach(d => {
+        getDayTasks(d).forEach(t => {
+          total++;
+          if (state.completed[t.id]) done++;
+        });
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const circ = 263.89;
+      document.getElementById('overallRing').style.strokeDashoffset = circ - (pct / 100) * circ;
+      document.getElementById('overallPctText').textContent = `${pct}%`;
+      document.getElementById('statTasksCount').textContent = `${done}/${total}`;
+      document.getElementById('timerSessionsBadge').textContent = state.timerSessions || 0;
+    }
+
+    function renderHeatmap() {
+      document.getElementById('heatmapGrid').innerHTML = BASE_DAYS.map(d => {
+        const all = getDayTasks(d);
+        const done = all.filter(t => state.completed[t.id]).length;
+        const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+        let cls = 'bg-pink-50 dark:bg-plum-850 border-pink-200/70 dark:border-pink-900/40 text-rose-900 dark:text-pink-200';
+        if (pct === 100) cls = 'bg-emerald-500 border-emerald-600 text-white shadow-sm';
+        else if (pct > 0) cls = 'bg-pink-400/25 border-pink-400 text-pink-900 dark:text-pink-100';
+        return `
+          <button onclick="jumpToDay(${d.day}, ${d.week})" class="p-2 rounded-xl border text-center transition hover:scale-105 ${cls}">
+            <div class="text-[9px] font-bold opacity-80">${d.dayName}</div>
+            <div class="text-xs font-black">${d.day}</div>
+            <div class="text-[9px] font-bold">${pct}%</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSubjectBars() {
+      const stats = {};
+      Object.keys(SUBJECTS).forEach(k => stats[k] = { t: 0, d: 0 });
+      BASE_DAYS.forEach(d => getDayTasks(d).forEach(t => {
+        if (stats[t.subject]) { stats[t.subject].t++; if (state.completed[t.id]) stats[t.subject].d++; }
+      }));
+      document.getElementById('subjectBarsContainer').innerHTML = Object.keys(stats).map(k => {
+        const s = SUBJECTS[k];
+        const pct = stats[k].t ? Math.round((stats[k].d / stats[k].t) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-extrabold mb-1">
+              <span>${s.icon} ${s.name}</span>
+              <span class="tabular-nums text-pink-600 dark:text-pink-300">${pct}% (${stats[k].d}/${stats[k].t})</span>
+            </div>
+            <div class="w-full h-2 bg-pink-100 dark:bg-plum-800 rounded-full overflow-hidden">
+              <div class="h-full ${s.bar} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToDay(dayNum, weekNum) {
+      state.activeWeek = weekNum;
+      state.filter = 'all';
+      saveState();
+      switchTab('schedule');
+      updateWeekPills();
+      updateFilterChips();
+      renderWeekDays();
+      setTimeout(() => {
+        const el = document.getElementById(`day-card-${dayNum}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    // =========================================================================
+    // 8. CIRCULAR FOCUS TIMER + WEB AUDIO API CHIME
+    // =========================================================================
+    let tTotalSecs = 50 * 60;
+    let tSecsLeft = 50 * 60;
+    let tRunning = false;
+    let tInterval = null;
+
+    function setTimerPreset(mins, label) {
+      tTotalSecs = mins * 60;
+      tSecsLeft = mins * 60;
+      pauseTimer();
+      document.getElementById('timerLabel').textContent = label;
+      document.querySelectorAll('.t-preset').forEach(btn => {
+        const active = Number(btn.dataset.mins) === mins;
+        btn.className = active
+          ? 't-preset p-2 rounded-xl border text-center transition bg-pink-500 text-white border-pink-500 shadow-sm'
+          : 't-preset p-2 rounded-xl border text-center transition bg-pink-50 dark:bg-plum-900 border-pink-200 dark:border-pink-900/50 text-pink-800 dark:text-pink-200';
+      });
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(tSecsLeft / 60);
+      const s = tSecsLeft % 60;
+      document.getElementById('timerDisplay').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      const circ = 326.73;
+      const ratio = tTotalSecs ? (tTotalSecs - tSecsLeft) / tTotalSecs : 0;
+      document.getElementById('timerRing').style.strokeDashoffset = circ * ratio;
+    }
+
+    function toggleTimer() {
+      if (tRunning) pauseTimer();
+      else startTimer();
+    }
+
+    function startTimer() {
+      if (tSecsLeft <= 0) tSecsLeft = tTotalSecs;
+      tRunning = true;
+      document.getElementById('timerToggleBtn').textContent = '⏸️ إيقاف مؤقت';
+      tInterval = setInterval(() => {
+        tSecsLeft--;
+        updateTimerUI();
+        if (tSecsLeft <= 0) {
+          pauseTimer();
+          state.timerSessions = (state.timerSessions || 0) + 1;
+          saveState();
+          updateOverallStats();
+          playBellChime();
+          showToast('🔔 انتهت جلسة التركيز! أحسنتِ يا دكتورة زينب 🩷');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      tRunning = false;
+      clearInterval(tInterval);
+      document.getElementById('timerToggleBtn').textContent = '▶️ ابدأ الجلسة';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      tSecsLeft = tTotalSecs;
+      updateTimerUI();
+    }
+
+    function playBellChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.2);
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.2);
+          g.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + i * 0.2 + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.2 + 0.7);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.2);
+          osc.stop(ctx.currentTime + i * 0.2 + 0.75);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 9. LIGHTWEIGHT CONFETTI CELEBRATION
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#EC4899', '#F472B6', '#10B981', '#F59E0B', '#A855F7'];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy; p.x += p.vx; p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 10. BACKUP / RESET / HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const b = document.getElementById('toastBox');
+      b.textContent = msg;
+      b.classList.remove('hidden');
+      setTimeout(() => b.classList.add('hidden'), 3200);
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `dr-zeinab-plan-${TODAY_STR}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('✅ تم تصدير النسخة الاحتياطية بنجاح');
+    }
+    function importBackup(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          state = { ...state, ...JSON.parse(ev.target.result) };
+          saveState(); applyTheme(); initApp();
+          showToast('✅ تم استيراد بياناتك بنجاح');
+        } catch { showToast('❌ ملف غير صالح'); }
+      };
+      r.readAsText(f); e.target.value = '';
+    }
+    function openResetModal() {
+      const m = document.getElementById('resetModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeResetModal() {
+      const m = document.getElementById('resetModal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function confirmReset() {
+      state.completed = {}; state.customTasks = {}; state.dayHours = {}; state.dayNotes = {}; state.timerSessions = 0;
+      saveState(); closeResetModal(); initApp();
+      showToast('🗑️ تم تصفير التقدم');
+    }
+
+    function initApp() {
+      document.getElementById('affirmationText').textContent = AFFIRMATIONS[state.affirmIdx || 0];
+      setTimerPreset(50, '50 د حل مسائل');
+      updateWeekPills();
+      updateFilterChips();
+      updateOverallStats();
+      renderWeekDays();
+      switchTab(state.activeTab || 'schedule');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initApp();
+    });
+  </script>
+</body>
+</html>
